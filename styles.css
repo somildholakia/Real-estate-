@@ -38,3 +38,4 @@ dialog{width:min(690px,calc(100% - 26px));max-height:88vh;padding:0;border:none;
  .compact .card{grid-template-columns:minmax(80px,30%) auto}.compact .card-bottom{align-items:center}
 }
 @media(max-width:365px){.hero-inner{padding:42px 14px 70px}.hero .eyebrow{letter-spacing:.09em}.listings{padding-inline:12px}.filters select{font-size:14px}.buyer-tools button{font-size:.73rem}.collection-tools .outline{padding-inline:.65rem}}
+@media(max-width:555px){.dialog-top img{height:auto;aspect-ratio:2.15}.dialog-toolbar .dialog-close{background:#fff;color:var(--ink)}}
