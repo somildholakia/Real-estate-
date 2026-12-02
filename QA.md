@@ -34,3 +34,22 @@ Refinement after the first 1440px capture shortened the desktop hero and filter 
 - Twelve unique listing IDs, covering all four established Bay Area filters and all three home types. Existing property links remain stable.
 - Six new optimized local photographs and twelve independent neighborhood and viewing-note panels. Editorial photos only; no real listings, addresses, or availability claims.
 - Browser smoke preserves the complete tools and 320/390px touch coverage; additionally checks the new low-price San Francisco listing against filters, opens its guide, and validates that all twelve example photo assets decode.
+
+## Twelve-pass refinement cycle after the content release
+| Pass | What changed | Verification |
+|---|---|---|
+| 1. Short-phone input readability | Phone selects use 16px text; wrapping is constrained instead of narrowing type. | 320px and 390px touch no-overflow checks. |
+| 2. Touch target inspection | Comparison/remove and header controls retain at least 44px width, while dialog close is inset from the phone safe edges. | Touch opens, scrolls and closes property sheets; screenshot reviewed. |
+| 3. Filter recovery | Reset is visible for populated filtered or sorted results, clears state and URL, and returns focus to filters. | Reset on Oakland returns all 12 homes and removes query state. |
+| 4. Filter feedback | The result region shows selected filter labels and announces counts atomically. | Search for San Francisco retains a visible filter summary and correct count after reload. |
+| 5. Mobile result handoff | Explicit Search takes focus to the first results heading instead of making visitors hunt down the page. | At both phone widths, the heading is focused after submitting minimum bedrooms. |
+| 6. Motion preference | Scrolling now disables smooth motion globally when reduced motion is requested, including the mobile search nudge. | Match-media branch and stylesheet rules checked; touch navigation retained. |
+| 7. Card rerender performance | Build cards in a detached fragment then replace them once; normal sheet close leaves card nodes in place. | No empty-state flash path in code, and existing compare/sort/notes regression runs. |
+| 8. Modal focus and scroll | Lock background scroll on an open sheet, reserve desktop scrollbar gutter, and restore the card trigger or results heading on exit. | Runtime assertion confirms background lock and exact trigger focus after touch dismissal. |
+| 9. Comparison legibility | Give the comparison table a named caption and keep row labels visible as columns scroll. | Semantic table query and cross-browser comparison URL/reload checks. |
+| 10. Payment comprehension | Show down-payment amount and remaining principal alongside monthly principal and interest. | Zero-interest test checks both $4,100 monthly and $369,000 down payment. |
+| 11. Local state and clipboard resilience | Reject unknown stored viewing windows and drop late clipboard results after a tool has closed. | Calendar export/storage and share workflows retained; unknown slot cannot pass restoration allowlist. |
+| 12. First card and image-loading behavior | Eager-load only the first visible collection image; subsequent images load lazily and decode asynchronously within reserved card space. | Browser explicitly checks eager/lazy boundary and decodes all twelve asset files. |
+
+### Interactive 3D part of the refinement cycle
+Willow Ridge includes a genuine lightweight SVG isometric preview of a fictional ground floor, with a 3D rotation/depth projection and visible extrusion. It can be dragged or operated with touch-sized rotate, zoom and reset buttons. No animation or graphics dependency; an accessible text plan is always available and remains when the SVG API is unavailable. The screen explicitly says it is illustrative and not measured.
