@@ -1,5 +1,5 @@
 # Haven & Key — real estate showcase
-Independent portfolio demo by [Dyvona](https://dyvona.in/), built for prospective real estate clients. Search and sort six fictional properties, build a saved shortlist, deep-link to a property, and try a viewing enquiry.
+Independent portfolio demo by [Dyvona](https://dyvona.in/), built for prospective real estate clients. Search and sort twelve fictional properties, build a saved shortlist, deep-link to a property, and try a viewing enquiry.
 
 Run locally with `python3 -m http.server 8000` from this directory. The site requires no package manager, build step, API key, or database; deploy directly to a static host. Intended for current browsers.
 
@@ -12,3 +12,6 @@ Images are illustrative photos served from local copies of Unsplash originals. S
 Try a minimum-bedroom search and sample price snapshot, switch to compact view, compare up to three listings, estimate a monthly payment, or save a named search. The detail panel includes home-specific amenities and an address you can share. Viewing previews let you choose a tentative date/window and optionally add the visit to a private browser-local viewing plan. No booking, message, or lead is sent.
 
 Shortlist notes stay in your browser. A comparison link shares only public property IDs. The viewing plan can export a tentative calendar file; importing it is optional and no viewing is booked.
+
+## Expanded sample catalogue
+The catalogue includes 12 fictional homes across Marin, San Francisco, Sonoma and Oakland. The supplied photo references are editorial illustrations, not photos of advertised properties. Each home has its own suggested tour starting point, a layout consideration and fictional area context. No addresses, availability claims, or real market estimates are supplied.

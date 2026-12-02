@@ -29,3 +29,8 @@ Refinement after the first 1440px capture shortened the desktop hero and filter 
 - Calendar export creates local, tentative all-day iCalendar entries reflecting the selected date and written viewing window. It neither writes to a calendar service nor books a viewing.
 - At 320px and 390px, the first screen exposes search, the hero action jumps to filters, controls have finger-sized targets, and sheets have a sticky close affordance. The test taps filters through to a listing, scrolls the sheet, and dismisses it at both widths.
 - Desktop browser smoke validates these features and all retained search, comparison, estimator, viewing workflow and network-free storage behavior.
+
+## Content release
+- Twelve unique listing IDs, covering all four established Bay Area filters and all three home types. Existing property links remain stable.
+- Six new optimized local photographs and twelve independent neighborhood and viewing-note panels. Editorial photos only; no real listings, addresses, or availability claims.
+- Browser smoke preserves the complete tools and 320/390px touch coverage; additionally checks the new low-price San Francisco listing against filters, opens its guide, and validates that all twelve example photo assets decode.

@@ -9,3 +9,9 @@ Illustrative architecture photos sourced from Unsplash.
 - town.webp: https://images.unsplash.com/photo-1564013799919-ab600027ffc6
 - flat.webp: https://images.unsplash.com/photo-1560448204-e02f11c3d0e2
 - bungalow.webp: https://images.unsplash.com/photo-1570129477492-45c003edd2be
+- redwood.webp: https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea
+- ridgeview.webp: https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde
+- carriage.webp: https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83
+- vintners.webp: https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3
+- studio.webp: https://images.unsplash.com/photo-1522708323590-d24dbb6b0267
+- rowhouse.webp: https://images.unsplash.com/photo-1600573472591-ee6b68d14c68
