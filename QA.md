@@ -4,3 +4,21 @@
 3. **Mobile and accessibility:** tightened small-screen typography and dialog layout, retained semantic controls and native focus trapping, and added a visible keyboard focus indicator.
 4. **Resilience and speed:** added the hero preload, kept images in optimized local WebP files, added contextual empty states and a keyboard-focus reset target; no tracking, API, or personal information is required.
 5. **Walkthrough:** automated launch, image decoding, location filtering, order by price, shortlist persistence, details deep links, conditional form validation, Escape dismissal, empty-results recovery, and narrow viewport layout.
+
+## Buyer tools: second upgrade, ten implementation and verification passes
+| Pass | New feature | Acceptance / edge addressed |
+| --- | --- | --- |
+| 1 | Minimum bedroom filter | Combined with existing filters; valid choices survive direct URL/reload. |
+| 2 | Sample market snapshot | Median asking price recalculates for the current result set; no claim to represent a real market. |
+| 3 | Compact scanning view | Persistent toggle exposes pressed state; no page overflow at 390px. |
+| 4 | Property comparison | Up to three homes, semantic row/column headings, asking price and cost per square foot, removable entries. Comparison fits a keyboard-scrollable region. |
+| 5 | Monthly payment estimator | Zero-interest and standard payment math; numeric validation; principal/interest scope stated, no financing quote. |
+| 6 | Named saved searches | Save, remove, and reopen filter/sort state after navigation; capped at eight, deduplicated, safe DOM text handling. |
+| 7 | Property sharing | Copies a stable property URL rather than the visitor's search context; selectable URL fallback if clipboard access is unavailable. |
+| 8 | Expandable amenities | Three listing-specific facts per home; native disclosure preserves keyboard access. |
+| 9 | Proposed-date validation | Required viewing date within the next 120 days, plus window selection; never sends an enquiry. |
+| 10 | Private viewing plan | Save, sort, and remove tentative visits locally; prevents duplicates and caps the list at 12. No booking integration or personal inputs. |
+
+Browser smoke exercises all ten features and the prior workflow at 1440px and 390px. Unsaved or unavailable browser storage does not block browsing.
+
+Refinement after the first 1440px capture shortened the desktop hero and filter spacing to bring listings nearer the fold without changing the small-screen layout. The initial browser pass caught an ambiguous saved-search locator; the final test asserts the apply action separately from its remove control. Stored calendar dates are parsed defensively before display.

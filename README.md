@@ -7,3 +7,6 @@ Saving a property stores only the property ID in the current browser. The demo d
 
 ## Image credits
 Images are illustrative photos served from local copies of Unsplash originals. See `assets/SOURCES.md` for the image URLs.
+
+## Buyer tools
+Try a minimum-bedroom search and sample price snapshot, switch to compact view, compare up to three listings, estimate a monthly payment, or save a named search. The detail panel includes home-specific amenities and an address you can share. Viewing previews let you choose a tentative date/window and optionally add the visit to a private browser-local viewing plan. No booking, message, or lead is sent.
