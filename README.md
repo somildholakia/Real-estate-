@@ -10,3 +10,5 @@ Images are illustrative photos served from local copies of Unsplash originals. S
 
 ## Buyer tools
 Try a minimum-bedroom search and sample price snapshot, switch to compact view, compare up to three listings, estimate a monthly payment, or save a named search. The detail panel includes home-specific amenities and an address you can share. Viewing previews let you choose a tentative date/window and optionally add the visit to a private browser-local viewing plan. No booking, message, or lead is sent.
+
+Shortlist notes stay in your browser. A comparison link shares only public property IDs. The viewing plan can export a tentative calendar file; importing it is optional and no viewing is booked.

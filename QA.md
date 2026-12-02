@@ -22,3 +22,10 @@
 Browser smoke exercises all ten features and the prior workflow at 1440px and 390px. Unsaved or unavailable browser storage does not block browsing.
 
 Refinement after the first 1440px capture shortened the desktop hero and filter spacing to bring listings nearer the fold without changing the small-screen layout. The initial browser pass caught an ambiguous saved-search locator; the final test asserts the apply action separately from its remove control. Stored calendar dates are parsed defensively before display.
+
+## Third release: mobile and additional buyer tools
+- Private shortlist notes are kept browser-local, rendered as text, and reopen on the listing. Adding a note suggests a concrete reason to shortlist rather than asking for contact details.
+- Comparisons can be opened on another browser through a URL containing only public listing IDs; no local notes/history are included. Unknown IDs are ignored.
+- Calendar export creates local, tentative all-day iCalendar entries reflecting the selected date and written viewing window. It neither writes to a calendar service nor books a viewing.
+- At 320px and 390px, the first screen exposes search, the hero action jumps to filters, controls have finger-sized targets, and sheets have a sticky close affordance. The test taps filters through to a listing, scrolls the sheet, and dismisses it at both widths.
+- Desktop browser smoke validates these features and all retained search, comparison, estimator, viewing workflow and network-free storage behavior.

@@ -33,3 +33,17 @@ export function isDate(value) {
 export function dateLabel(value) {
   return new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(value + 'T12:00:00'));
 }
+
+export function makeViewingCalendar(entries, now = new Date()) {
+  const enc = value => String(value).replace(/\\/g, '\\\\').replace(/[\r\n]+/g, '\\n').replace(/[,;]/g, '\\$&');
+  const stamp = now.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dyvona//Haven & Key Demo//EN','CALSCALE:GREGORIAN'];
+  for (const v of entries) {
+    const day = v.date.replace(/-/g, ''), slotId = v.slot.toLowerCase().replace(/[^a-z]/g, '');
+    lines.push('BEGIN:VEVENT','UID:' + v.id + '-' + day + '-' + slotId + '@haven-key.example',
+      'DTSTAMP:' + stamp,'DTSTART;VALUE=DATE:' + day,'STATUS:TENTATIVE','TRANSP:TRANSPARENT',
+      'SUMMARY:' + enc('Tentative: ' + v.name),'DESCRIPTION:' + enc(v.slot + ' / Demo: no appointment made.'),'END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n') + '\r\n';
+}
