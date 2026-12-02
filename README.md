@@ -15,3 +15,5 @@ Shortlist notes stay in your browser. A comparison link shares only public prope
 
 ## Expanded sample catalogue
 The catalogue includes 12 fictional homes across Marin, San Francisco, Sonoma and Oakland. The supplied photo references are editorial illustrations, not photos of advertised properties. Each home has its own suggested tour starting point, a layout consideration and fictional area context. No addresses, availability claims, or real market estimates are supplied.
+
+For a direct demonstration, open [Willow Ridge’s illustrative 3D floor plan](https://dyvona-haven-key.vercel.app/?preview=floor#property=willow-ridge). This is a fictional plan; dimensions and scale are not represented.

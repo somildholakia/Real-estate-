@@ -173,6 +173,12 @@ const fs = require('node:fs/promises');
     await mobile.waitForFunction(()=>document.activeElement.textContent==='The Willow Ridge House');
     await mobile.close();
   }
+  await page.goto(base+'/?preview=floor#property=willow-ridge');
+  await page.getByRole('img',{name:/Rotatable 3D/}).locator('polygon').first().waitFor();
+  assert.equal(await page.locator('.floor-preview').getAttribute('open'),'');
+  await page.getByRole('button',{name:'Close property'}).click();
+  await page.waitForURL(/#listings$/);
+  assert.ok(!page.url().includes('preview='));
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
   console.log('PASS: baseline plus amenities, copying, proposed date, viewing agenda, payment estimate, minimum bedrooms, median, compare table, saved searches, persisted compact layout, private notes, comparison links, calendar export, expanded catalogue and guides, interactive 3D plus 320/390px touch');
