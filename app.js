@@ -1,6 +1,8 @@
 import { mountFloorPreview } from "./floor-preview.js";
 import { properties, amenities, tourNotes } from "./catalog.js";
 import { restore, persist, median, estimatedPayment, localDate, dateLabel, isDate, makeViewingCalendar } from "./toolkit.js";
+const heroFloor=document.getElementById('heroFloor');
+if(heroFloor)mountFloorPreview(heroFloor,{inline:true});
 const byId=id=>document.getElementById(id);
 const filters=byId('filters'),cards=byId('cards'),savedButton=byId('saved'),sort=byId('sort'),detail=byId('detail'),money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),integer=new Intl.NumberFormat('en-US');
 const key='haven-key-saved-v1';

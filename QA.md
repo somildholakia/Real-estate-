@@ -53,3 +53,8 @@ Refinement after the first 1440px capture shortened the desktop hero and filter 
 
 ### Interactive 3D part of the refinement cycle
 Willow Ridge includes a genuine lightweight SVG isometric preview of a fictional ground floor, with a 3D rotation/depth projection and visible extrusion. It can be dragged or operated with touch-sized rotate, zoom and reset buttons. No animation or graphics dependency; an accessible text plan is always available and remains when the SVG API is unavailable. The screen explicitly says it is illustrative and not measured.
+
+## Visual redesign: editorial slate, sand, and interactive first view
+The design takes CodeMeet’s clear product-first framing and Manhwa Flow’s functional tool hierarchy as references without reusing either site’s branding. The homepage has one functional visual: a real user-operated plan with no autoplay, WebGL, or replacement image. The dark slate hero, cool-white tool stage, short sand CTA, compact sans headlines, and quieter catalogue cards establish clear hierarchy. Buttons expose names independent of icons, have 44-pixel mobile targets, and retain a visible focus indicator; the room description and no-script copy are available separately. The same projection continues to work in listing details and through the existing direct floor URL.
+
+Design references: [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) and [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/). Validate the first live plan and search navigation at 320 and 390px before shipment.
