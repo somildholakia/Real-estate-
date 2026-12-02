@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore a curated collection of fictional properties in Haven & Key, an interactive real estate demo by Dyvona."><meta name="color-scheme" content="light"><title>Haven &amp; Key | Exceptional homes, thoughtfully chosen</title><link rel="stylesheet" href="styles.css"><script type="module" src="app.js"></script></head>
+<body>
+<a class="skip" href="#listings">Skip to listings</a>
+<header class="top"><a class="brand" href="#" aria-label="Haven and Key home"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 17 18 3l16 14v16H22V22h-8v11H2z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>HAVEN <i>&</i> KEY<small>PROPERTY COLLECTIVE</small></span></a><nav aria-label="Main"><a href="#listings">Properties</a><a href="#approach">Our approach</a></nav><button id="saved" class="outline" aria-pressed="false"><span aria-hidden="true">♡</span> Saved <span id="savedCount">0</span></button></header>
+<main>
+<section class="hero" aria-labelledby="heroTitle"><div class="hero-inner"><p class="eyebrow"><span></span> THE MODERN PROPERTY COLLECTIVE</p><h1 id="heroTitle">Find your<br><em>kind of home.</em></h1><p>A considered collection of exceptional spaces.<br>Discover the place that feels unmistakably yours.</p><a class="button" href="#listings">Explore properties <span aria-hidden="true">↘</span></a></div><p class="hero-credit">HAVEN &amp; KEY <span></span> THE EDIT</p></section>
+<section id="listings" class="listings" aria-labelledby="listTitle">
+<form id="filters" class="filters" role="search" aria-label="Filter properties">
+<label>LOCATION<select name="location"><option value="">All locations</option><option>Marin</option><option>San Francisco</option><option>Sonoma</option><option>Oakland</option></select></label>
+<label>PROPERTY TYPE<select name="type"><option value="">Any property type</option><option>House</option><option>Condo</option><option>Townhouse</option></select></label>
+<label>MAXIMUM PRICE<select name="price"><option value="">Any price</option><option value="900000">Up to $900,000</option><option value="1500000">Up to $1.5m</option><option value="2200000">Up to $2.2m</option></select></label>
+<button class="button" type="submit">Find properties</button>
+</form>
+<div class="section-head"><div><p class="eyebrow"><span></span> THE CURATED COLLECTION</p><h2 id="listTitle">Selected properties</h2><p id="results" aria-live="polite"></p></div><label class="sort">Sort by <select id="sort" aria-label="Sort properties"><option value="featured">Featured</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label></div>
+<div class="grid" id="cards"></div>
+<div class="empty" id="empty" hidden><h3>No properties found</h3><p>Try expanding your search or save a property to build your shortlist.</p><button id="clear" type="button" class="outline">Clear filters</button></div>
+</section>
+<section id="approach" class="approach"><p class="eyebrow"><span></span> THE HAVEN &amp; KEY APPROACH</p><h2>More than a listing.</h2><p>We believe a home is about how you want to live. Explore distinct architecture, neighborhood character, and everyday details before you decide what feels right.</p><a class="button" href="#listings">Back to the collection</a></section>
+</main>
+<footer><div class="brand">HAVEN <i>&</i> KEY</div><p>Independent showcase by <a href="https://dyvona.in/">Dyvona</a>. Homes, addresses, and enquiries are fictional.</p><a href="#heroTitle">Back to top ↑</a></footer>
+<dialog id="detail" aria-labelledby="detailTitle"><div id="detailContent"></div></dialog>
+<template id="cardTemplate"><article class="card"><div class="card-media"><img width="720" height="480" alt="" loading="lazy"><span class="tag"></span><button class="favorite" type="button" aria-pressed="false"></button></div><div class="card-body"><p class="card-location"></p><h3><a class="detail-link" href="#"></a></h3><p class="metrics"></p><div class="card-bottom"><strong class="price"></strong><a class="detail-link" href="#">View property <span aria-hidden="true">↗</span></a></div></div></article></template>
+</body></html>

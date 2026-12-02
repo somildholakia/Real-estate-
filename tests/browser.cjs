@@ -1,0 +1,40 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch();
+ try {
+  const base=process.env.DEMO_URL||'http://127.0.0.1:8000';
+  const page=await browser.newPage({viewport:{width:1440,height:1000}});
+  const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+  const response=await page.goto(base,{waitUntil:'networkidle'});assert.equal(response.status(),200);
+  assert.equal(await page.locator('.card').count(),6);
+  await page.evaluate(async()=>{await Promise.all(Array.from(document.images,im=>im.decode()));});
+  await page.screenshot({path:'showcase.png',animations:'disabled'});
+  await page.locator('select[name=location]').selectOption('San Francisco');
+  await page.getByRole('button',{name:'Find properties'}).click();
+  assert.equal(await page.locator('.card').count(),2);
+  await page.getByLabel('Sort properties').selectOption('high');
+  assert.equal(await page.locator('.card h3').first().innerText(),'The Bayview Residence');
+  await page.getByRole('button',{name:'Save The Bayview Residence'}).click();
+  await page.reload();
+  await page.locator('#saved').click();
+  assert.equal(await page.locator('.card').count(),1);
+  await page.getByRole('link',{name:'The Bayview Residence'}).click();
+  await page.getByRole('dialog').waitFor();
+  await page.getByLabel('WHAT WOULD YOU LIKE TO DO?').selectOption('Request a viewing');
+  await page.getByRole('button',{name:'Preview enquiry'}).click();
+  assert.match(await page.locator('.confirmation').innerText(),/Nothing was sent/);
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({state:'hidden'});
+  await page.goto(base+'/#property=willow-ridge');await page.getByRole('dialog').waitFor();
+  assert.equal(await page.locator('#detailTitle').innerText(),'The Willow Ridge House');
+  assert.deepEqual(errors,[]);
+  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,deviceScaleFactor:1,hasTouch:true});
+  await mobile.goto(base,{waitUntil:'networkidle'});
+  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  await mobile.getByRole('link',{name:'Explore properties'}).click();
+  await mobile.getByRole('link',{name:'The Willow Ridge House'}).click();
+  await mobile.getByRole('dialog').waitFor();
+  console.log('PASS: desktop images, filters, ordering, persisted shortlist, direct link, enquiry preview, Escape dismissal; mobile layout and listing flow');
+ }finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

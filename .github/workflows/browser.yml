@@ -1,0 +1,35 @@
+name: Verify real estate showcase
+on:
+  push:
+    branches: [main]
+    paths-ignore: [showcase.png]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for attempt in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          node tests/browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haven-key-showcase
+          path: showcase.png
+      - name: Save verified screenshot for portfolio use
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add showcase.png
+          git diff --cached --quiet || (git commit -m "Capture verified Haven & Key portfolio screenshot" && git push)

@@ -1,1 +1,9 @@
-# Real-estate-
+# Haven & Key — real estate showcase
+Independent portfolio demo by [Dyvona](https://dyvona.in/), built for prospective real estate clients. Search and sort six fictional properties, build a saved shortlist, deep-link to a property, and try a viewing enquiry.
+
+Run locally with `python3 -m http.server 8000` from this directory. The site requires no package manager, build step, API key, or database; deploy directly to a static host. Intended for current browsers.
+
+Saving a property stores only the property ID in the current browser. The demo does not collect names, emails, or phone numbers, and sends no enquiries. Properties, prices, and descriptions are examples. Photos illustrate the UI and are not photographs of advertised listings. A real agency deployment would need verified inventory and a protected, monitored lead intake integration.
+
+## Image credits
+Images are illustrative photos served from local copies of Unsplash originals. See `assets/SOURCES.md` for the image URLs.
